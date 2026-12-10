@@ -15,13 +15,18 @@ public class ClsErrorLog
 		
 	}
         public static string strPath = AppDomain.CurrentDomain.BaseDirectory;
-        public static string strLogFilePath = strPath + @"ErrorLog\log.txt";
+        public static string strLogFileDirectory = strPath + @"ErrorLog\Errors";
+        public static string strLogFilePath = strPath + @"ErrorLog\Errors\log_" + DateTime.Now.ToString("yyyy_MMMM") + ".txt";
 
 
         public void WriteToLog(string msg)
         {
             try
             {
+            if (!Directory.Exists(strLogFileDirectory))
+            {
+                Directory.CreateDirectory(strLogFileDirectory);
+            }
                 if (!File.Exists(strLogFilePath))
                 {
                     File.Create(strLogFilePath).Close();
@@ -67,7 +72,7 @@ public class ClsErrorLog
             try
             {
                 string strPath = AppDomain.CurrentDomain.BaseDirectory;
-                DirectoryInfo dinfo = new DirectoryInfo(strPath + @"ErrorLog");
+                DirectoryInfo dinfo = new DirectoryInfo(strPath + @"ErrorLog\Errors");
                 // What type of file do we want?...
                 string logList = "";
 
@@ -106,7 +111,7 @@ public class ClsErrorLog
 
 
 
-                System.IO.File.Move(strPath + @"ErrorLog\log.txt", strPath + @"ErrorLog\log(" + DateTime.Now.ToString().Replace('/', '-').Replace(':', '-') + ").txt");
+                System.IO.File.Move(strPath + @"ErrorLog\Errors\log_" + DateTime.Now.ToString("yyyy_MMMM") + ".txt", strPath + @"ErrorLog\Errors\log(" + DateTime.Now.ToString().Replace('/', '-').Replace(':', '-') + ").txt");
                 createNewLog();
                 return "success";
             }
@@ -124,15 +129,14 @@ public class ClsErrorLog
             try
             {
                 string strPath = AppDomain.CurrentDomain.BaseDirectory;
-
-                if (System.IO.File.Exists(strPath + @"ErrorLog/log.txt"))
+            if (!Directory.Exists(strPath + @"ErrorLog/Errors"))
                 {
-
+                Directory.CreateDirectory(strPath + @"ErrorLog/Errors");
                 }
-                else
-                {
 
-                    System.IO.File.Create(strPath + @"ErrorLog/log.txt");
+            if (!System.IO.File.Exists(strPath + @"ErrorLog /Errors/log_" + DateTime.Now.ToString("yyyy_MMMM") + ".txt"))
+            {
+                System.IO.File.Create(strPath + @"ErrorLog/Errors/log_" + DateTime.Now.ToString("yyyy_MMMM") + ".txt");
                 }
 
             }
