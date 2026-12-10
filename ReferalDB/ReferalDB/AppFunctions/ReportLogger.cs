@@ -12,7 +12,7 @@ public static class ReportLogger
     {
         try
         {
-            string path = HttpContext.Current.Server.MapPath("~/ErrorLog");
+            string path = HttpContext.Current.Server.MapPath("~/ErrorLog/Reports");
 
             if (!Directory.Exists(path))
             {
@@ -20,7 +20,7 @@ public static class ReportLogger
             }
 
             string fileName =
-                "ReportLog_" + DateTime.Now.ToString("yyyy_MM") + ".csv";
+                "ReportLog_" + DateTime.Now.ToString("MMMM, yyyy") + ".csv";
 
             string fullPath = Path.Combine(path, fileName);
 
